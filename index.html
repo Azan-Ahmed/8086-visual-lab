@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8086 Visual Lab</title>
+<meta name="description" content="Step through 8086 assembly in the browser — registers, flags and DOS console output, live. Built for CSE 2206 microprocessor labs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wordmark">
+    <span class="wordmark-num">8086</span>
+    <span class="wordmark-name">Visual&nbsp;Lab</span>
+  </div>
+  <p class="masthead-note">A step-through bench for CSE&nbsp;2206 assembly.<br>
+  Write it. Step it. Watch every register move.</p>
+</header>
+
+<main class="bench">
+  <section class="panel editor-panel" aria-label="Assembly editor">
+    <div class="panel-head">
+      <h2>Source</h2>
+      <div class="examples" role="group" aria-label="Load an example">
+        <button type="button" class="chip" data-example="lab31">Lab 3.1</button>
+        <button type="button" class="chip" data-example="lab32">Lab 3.2</button>
+        <button type="button" class="chip" data-example="hello">Hello string</button>
+        <button type="button" class="chip" data-example="alphabet">LOOP A–Z</button>
+      </div>
+    </div>
+
+    <div class="editor" id="editorWrap">
+      <div class="gutter" id="gutter" aria-hidden="true"></div>
+      <div class="code-area">
+        <pre class="backdrop" id="backdrop" aria-hidden="true"></pre>
+        <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off"
+          aria-label="8086 assembly source code"></textarea>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="btnStep" class="btn btn-primary">Step <kbd>S</kbd></button>
+      <button type="button" id="btnRun" class="btn">Run <kbd>R</kbd></button>
+      <button type="button" id="btnReset" class="btn">Reset</button>
+      <label class="speed">Speed
+        <input type="range" id="speed" min="1" max="60" value="12" aria-label="Run speed, steps per second">
+        <span id="speedVal">12/s</span>
+      </label>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+
+  <div class="side">
+    <section class="panel" aria-label="Registers">
+      <div class="panel-head"><h2>Registers</h2><span class="panel-sub">hex · decimal</span></div>
+      <div class="regs" id="regs"></div>
+      <div class="flags" id="flags" aria-label="Flags"></div>
+    </section>
+
+    <section class="panel console-panel" aria-label="Console output">
+      <div class="panel-head">
+        <h2>Console</h2><span class="panel-sub">INT 21h</span>
+      </div>
+      <pre class="console" id="console"><span class="console-empty">— output appears here, character by character —</span></pre>
+    </section>
+
+    <details class="panel ref">
+      <summary>Supported instructions</summary>
+      <p><code>MOV LEA XCHG</code> · <code>ADD SUB INC DEC NEG CMP TEST</code> ·
+      <code>AND OR XOR NOT SHL SHR</code> · <code>MUL IMUL DIV IDIV</code> ·
+      <code>PUSH POP CALL RET</code> · <code>JMP JE JNE JL JLE JG JGE JA JB JAE JBE</code> ·
+      <code>LOOP</code> · <code>NOP HLT</code></p>
+      <p><code>INT 21h</code> with <code>AH=02h</code> (print char in DL),
+      <code>AH=09h</code> (print $-terminated string at DX),
+      <code>AH=4Ch</code> (exit). Labels, <code>DB</code>/<code>DW</code> data,
+      <code>offset</code>, character literals, <code>2Ah</code> hex,
+      <code>1010b</code> binary and <code>;</code> comments all work.
+      <code>.model</code> / <code>.code</code> / <code>proc</code> directives are accepted and ignored.</p>
+    </details>
+  </div>
+</main>
+
+<footer class="colophon">
+  <span>8086 Visual Lab — no build step, no dependencies, works offline.</span>
+  <span>By Tafsirul Ahmed Azan · RUET CSE</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
