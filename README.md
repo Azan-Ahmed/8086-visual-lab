@@ -1,5 +1,9 @@
 # 8086 Visual Lab
 
+[![CI](https://github.com/Azan-Ahmed/8086-visual-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Azan-Ahmed/8086-visual-lab/actions/workflows/ci.yml)
+
+![8086 Visual Lab stepping through the Lab 3.1 program, with registers, flags and console output](docs/screenshot.png)
+
 A step-through bench for 8086 assembly, built for CSE 2206 (Microprocessors
 and Assembly Language) labs at RUET. Write assembly in the browser, step
 through it one instruction at a time, and watch every register, flag and
